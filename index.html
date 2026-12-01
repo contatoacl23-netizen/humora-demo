@@ -495,7 +495,7 @@ body.sub #page{display:block}
   <div class="wrap sobre">
     <div class="arch-wrap">
       <div class="ring" aria-hidden="true"></div>
-      <div class="arch"><img data-par="-.12" src="img/tronco.webp" alt="Corte de um tronco antigo sobre o solo da floresta, iluminado pelo sol da manhã" loading="lazy"></div>
+      <div class="arch"><img data-par="-.12" src="tronco.webp" alt="Corte de um tronco antigo sobre o solo da floresta, iluminado pelo sol da manhã" loading="lazy"></div>
       <div class="seal" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="circ" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text font-family="Manrope,sans-serif" font-size="8.6" letter-spacing="3.2" fill="currentColor"><textPath href="#circ">BIOCIÊNCIA DO SOLO · HUMORA · </textPath></text><use href="#sym" x="34" y="34" width="32" height="32"/></svg></div>
     </div>
     <div class="txt">
@@ -537,7 +537,7 @@ body.sub #page{display:block}
         </div>
         <div id="pans" style="display:contents"></div>
         <div class="pan pan-end">
-          <img src="img/produtos.webp" alt="Frascos âmbar Humora Nódula e Estrato e embalagem verde com o símbolo da marca, sobre solo escuro" loading="lazy" style="width:100%;border-radius:999px 999px 24px 24px;aspect-ratio:4/3;object-fit:cover">
+          <img src="produtos.webp" alt="Frascos âmbar Humora Nódula e Estrato e embalagem verde com o símbolo da marca, sobre solo escuro" loading="lazy" style="width:100%;border-radius:999px 999px 24px 24px;aspect-ratio:4/3;object-fit:cover">
           <h3 style="font-size:clamp(24px,2.4vw,34px)">Quer saber qual combinação serve para a sua área?</h3>
           <a class="btn forest" href="#simulador">Usar o simulador</a>
         </div>
@@ -573,9 +573,9 @@ body.sub #page{display:block}
   <svg class="edge" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140V100C300 100 400 30 720 30s420 70 720 70v40z" fill="var(--humus-2)"/><path class="gl" d="M0 100C300 100 400 30 720 30s420 70 720 70"/></svg>
   <div class="wrap">
     <div class="sci">
-      <div class="big"><img data-par="-.1" src="img/lab.webp" alt="Bancada de laboratório com placas de Petri, frascos e microscópio sob luz quente" loading="lazy"></div>
+      <div class="big"><img data-par="-.1" src="lab.webp" alt="Bancada de laboratório com placas de Petri, frascos e microscópio sob luz quente" loading="lazy"></div>
       <div class="ringo" aria-hidden="true"></div>
-      <div class="circ"><img src="img/d7-micro.webp" alt="Imagem microscópica de bactérias e fungos sobre uma raiz" loading="lazy"></div>
+      <div class="circ"><img src="d7-micro.webp" alt="Imagem microscópica de bactérias e fungos sobre uma raiz" loading="lazy"></div>
       <div class="over">
         <svg class="lab-ico fade"><use href="#i-lab"/></svg>
         <h2 class="split">Do laboratório ao talhão</h2>
@@ -640,7 +640,7 @@ body.sub #page{display:block}
   <svg class="edge" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140V110C360 110 380 20 720 20s360 90 720 90v30z" fill="var(--humus)"/><path class="gl" d="M0 110C360 110 380 20 720 20s360 90 720 90"/></svg>
   <div class="wrap cgrid">
     <div class="globe">
-      <div class="disc"><img data-par="-.08" src="img/d3-lavoura.webp" alt="Lavoura vista do alto com uma estrada de terra vermelha" loading="lazy"></div>
+      <div class="disc"><img data-par="-.08" src="d3-lavoura.webp" alt="Lavoura vista do alto com uma estrada de terra vermelha" loading="lazy"></div>
       <svg viewBox="-6 -6 112 112" aria-hidden="true">
         <circle cx="50" cy="50" r="52" fill="none" stroke="#D4A24C" stroke-width=".3" opacity=".8"/>
         <path d="M-6 56H106" stroke="#F1EBDF" stroke-width=".35" opacity=".8"/>
@@ -768,7 +768,7 @@ $('pans').outerHTML = keys.map((k,i)=>{const p=P[k];return `
   </article>`}).join('');
 
 /* ================= home: culturas ================= */
-$('cbg').innerHTML = C.map((c,i)=>`<img src="img/${c.img}.webp" alt="${c.alt}" class="${i?'':'on'}" ${i?'loading="lazy"':''}>`).join('');
+$('cbg').innerHTML = C.map((c,i)=>`<img src="${c.img}.webp" alt="${c.alt}" class="${i?'':'on'}" ${i?'loading="lazy"':''}>`).join('');
 $('ctabs').innerHTML = C.map((c,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}"><svg><use href="#${c.ico}"/></svg><span>${c.n}</span></button>`).join('');
 $('cprog').innerHTML = C.map(()=>'<i><b></b></i>').join('');
 let cIdx = -1;
@@ -1056,7 +1056,7 @@ function cultPage(k){
   const c = C.find(x=>x.k===k), i = C.indexOf(c), nc = C[(i+1)%C.length];
   return `
   <section class="sp-hero">
-    <div class="sp-photo"><img data-par=".08" src="img/${c.img}.webp" alt="${c.alt}"></div>
+    <div class="sp-photo"><img data-par=".08" src="${c.img}.webp" alt="${c.alt}"></div>
     ${back}
     <div class="wrap"><div class="txt" style="max-width:640px">
       <svg class="sp-ico fade"><use href="#${c.ico}"/></svg>
@@ -1126,7 +1126,7 @@ let loaded = 0;
 const minIntro = reduce ? 400 : 3200, t0 = performance.now();
 Promise.all(FR.map((fr,i)=>new Promise(res=>{
   imgs[i].onload = imgs[i].onerror = ()=>{ loaded++; $('bar').style.transform = `scaleX(${loaded/N})`; if(i===0) size(); res(); };
-  imgs[i].src = `img/${fr.f}.webp`;
+  imgs[i].src = `${fr.f}.webp`;
 }))).then(()=>{
   setTimeout(()=>{
     size();
