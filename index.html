@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humora — Biociência do Solo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE   calma e segura; ciência dita com reverência, nunca fria
+IDEA    um perfil de solo: o site inteiro é uma descida em camadas, e o símbolo (sol, horizonte, raízes) costura tudo
+PICTURE os quadros do cliente encadeados por uma íris circular, a mesma forma do logo
+COLOUR  húmus escuro domina, linho nas pausas, floresta, musgo, madeira, argila e ouro marcam cada produto
+TYPE    Marcellus em caixa alta para títulos editoriais; Manrope para leitura e números
+LAYOUT  bordas curvas como estratos de solo, imagens em arco e círculo, nada de blocos retos iguais
+*/
+:root{
+  color-scheme:dark;
+  --humus:#15110D;--humus-2:#221A14;--ink:#F1EBDF;--ink-2:#B8AD9B;--line:#3E3226;
+  --linho:#F4EEE3;--linho-2:#FBF8F2;--ink-l:#1A1510;--ink-l2:#5C5244;--line-l:#D8CCB7;
+  --forest:#2F5A45;--forest-d:#1E3B2F;--moss:#8FA868;--wood:#8A5A35;--clay:#C0703F;--gold:#D4A24C;
+  --disp:Marcellus,"Trajan Pro",Optima,Georgia,serif;
+  --sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);--ease-io:cubic-bezier(0.77,0,0.175,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--humus);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:.035em;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.9vw,54px)}
+h3{font-size:clamp(20px,1.8vw,26px);letter-spacing:.05em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+.lede{font-size:clamp(17px,1.35vw,19px);color:var(--ink-2);max-width:54ch}
+.small{font-size:13px;color:var(--ink-2)}
+.tag{font:500 12px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+.orn{display:flex;align-items:center;gap:14px;color:var(--gold)}
+.orn svg{width:26px;height:26px;flex:none}
+.orn::after{content:"";height:1px;width:56px;background:currentColor;opacity:.6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:var(--humus);font:600 14px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .2s ease,color .2s ease,transform .16s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.forest{background:var(--forest-d);border-color:var(--forest-d);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#e2b462}.btn.ghost:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.btn.forest:hover{background:var(--forest)}}
+
+/* ---------- texto que entra ---------- */
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease-out);transition-delay:calc(var(--i)*45ms)}
+.split.in .w>span{transform:none}
+.fade{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform 1s var(--ease-out)}
+.fade.in{opacity:1;transform:none}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:60;background:var(--humus);display:grid;place-items:center;transition:clip-path 1.2s var(--ease-io)}
+#intro.out{clip-path:circle(0% at 50% 50%)}
+.intro-in{display:grid;justify-items:center;gap:30px}
+.intro-sym{width:min(34vw,160px);overflow:visible}
+.intro-sym .ring{stroke-dasharray:290;stroke-dashoffset:290;animation:draw 1.6s var(--ease-io) .2s forwards}
+.intro-sym .hz{stroke-dasharray:92;stroke-dashoffset:92;animation:draw 1s var(--ease-out) 1s forwards}
+.intro-sym .sun{transform:translateY(17px);animation:rise 1.3s var(--ease-out) 1.4s forwards}
+.intro-sym .rp{stroke-dasharray:110;stroke-dashoffset:110;animation:draw 1.2s var(--ease-out) forwards}
+.intro-sym .r1{animation-delay:1.9s}.intro-sym .r2{animation-delay:2.05s}.intro-sym .r3{animation-delay:2.2s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{to{transform:translateY(0)}}
+.intro-word{width:min(62vw,280px);opacity:0;transform:translateY(8px);animation:up .9s var(--ease-out) 2.4s forwards}
+.intro-tag{opacity:0;animation:up .9s var(--ease-out) 2.65s forwards;color:var(--ink-2)}
+@keyframes up{to{opacity:1;transform:none}}
+.intro-bar{width:140px;height:1px;background:var(--line);position:relative;overflow:hidden}
+.intro-bar i{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(0);transition:transform .3s ease}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px max(4vw,18px);transition:background-color .4s ease,border-color .4s ease;border-bottom:1px solid transparent}
+.nav.solid{background:color-mix(in srgb,var(--humus) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.nav .brand{display:flex;align-items:center;height:44px}
+.nav .brand svg{width:116px;height:auto}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ink-2);padding:12px 0;display:block;transition:color .2s ease}
+@media (hover:hover){.nav ul a:hover{color:var(--ink)}}
+.nav .btn{min-height:42px;padding:0 20px;font-size:12px}
+.menu-btn{display:none;width:44px;height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+@media(max-width:960px){
+  .nav ul{position:fixed;inset:72px 12px auto 12px;flex-direction:column;gap:0;background:var(--humus-2);border:1px solid var(--line);border-radius:22px;padding:8px 22px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .2s ease,transform .2s var(--ease-out)}
+  .nav ul.open{opacity:1;transform:none;pointer-events:auto}
+  .nav ul a{padding:16px 0;font-size:14px;border-bottom:1px solid var(--line)}
+  .nav ul li:last-child a{border:0}
+  .menu-btn{display:grid;place-items:center}
+  .nav>.btn{display:none}
+}
+
+/* ---------- botão flutuante ---------- */
+.float{position:fixed;right:max(2.4vw,14px);bottom:max(2.4vw,14px);z-index:35;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 10px;border-radius:999px;background:var(--forest-d);color:var(--ink);border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);text-decoration:none;font:600 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 40px rgba(0,0,0,.35);opacity:0;transform:translateY(16px) scale(.96);pointer-events:none;transition:opacity .35s ease,transform .45s var(--ease-out),background-color .2s ease}
+.float svg{width:34px;height:34px;color:var(--ink)}
+.float.on{opacity:1;transform:none;pointer-events:auto}
+@media (hover:hover){.float:hover{background:var(--forest)}}
+@media(max-width:600px){.float span{display:none}.float{padding:0 9px}}
+
+/* ---------- bordas orgânicas ---------- */
+.edge{position:absolute;left:0;width:100%;height:clamp(60px,9vw,140px);top:1px;transform:translateY(-100%);pointer-events:none;z-index:4;display:block}
+.edge .gl{fill:none;stroke:var(--gold);stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:.7}
+.band{position:relative;padding:clamp(90px,12vw,170px) 0}
+
+/* ---------- descida ---------- */
+#descida{position:relative;height:900vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0b0907}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(10,8,6,.6) 100%),linear-gradient(to top,rgba(10,8,6,.75),transparent 42%)}
+.cap{position:absolute;z-index:2;left:max(6vw,22px);bottom:clamp(80px,14vh,150px);max-width:min(600px,78vw);opacity:0;visibility:hidden;will-change:opacity,transform;display:grid;gap:18px}
+.cap.r{left:auto;right:max(9vw,70px);justify-items:end;text-align:right}
+.cap.r .orn{flex-direction:row-reverse}
+.cap h2{font-size:clamp(26px,3.1vw,44px);text-shadow:0 2px 24px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.4)}
+.cap p{color:#ece3d3;font-size:clamp(15px,1.15vw,17px);max-width:44ch;text-shadow:0 1px 14px rgba(0,0,0,.75)}
+.cap-hero{left:0;right:0;bottom:auto;top:50%;transform:translateY(-50%);max-width:none;justify-items:center;text-align:center;gap:22px;padding:0 20px;opacity:1;visibility:visible}
+.cap-hero svg{width:min(64vw,380px);height:auto;filter:drop-shadow(0 2px 24px rgba(0,0,0,.55))}
+.cap-hero p{font:500 clamp(12px,1vw,14px)/1.4 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#efe6d6;text-shadow:0 1px 14px rgba(0,0,0,.8);max-width:none}
+.hint{position:absolute;z-index:2;left:50%;bottom:26px;transform:translateX(-50%);display:grid;justify-items:center;gap:10px;font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#d8cdb9}
+.hint i{width:1px;height:44px;background:linear-gradient(var(--gold),transparent);animation:drip 2.2s var(--ease-io) infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.gauge{position:absolute;z-index:3;right:max(2.4vw,14px);top:50%;transform:translateY(-50%);height:min(56vh,440px)}
+.gauge .track{position:relative;width:1px;height:100%;background:rgba(241,235,223,.25)}
+.gauge .fill{position:absolute;left:0;top:0;width:1px;height:100%;background:var(--gold);transform-origin:top;transform:scaleY(0)}
+.gauge .dot{position:absolute;left:-5px;top:0;width:11px;height:11px;margin-top:-5px;border-radius:50%;border:1px solid var(--gold);background:var(--humus)}
+.gauge .dot::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--gold)}
+.gauge .read{position:absolute;right:22px;top:50%;transform:translateY(-50%);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.gauge .read b{display:block;font:400 17px/1.2 var(--disp);letter-spacing:.04em;color:var(--ink)}
+.gauge .read span{font:500 10px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#cfc4b1}
+.gauge .ticks i{position:absolute;left:-3px;width:7px;height:1px;background:rgba(241,235,223,.5)}
+@media(max-width:600px){.cap-hero p{letter-spacing:.2em;font-size:11px}.gauge{right:10px;height:40vh}.gauge .read{display:none}.cap,.cap.r{left:22px;right:40px;max-width:none}}
+
+/* ---------- sobre ---------- */
+#sobre{background:var(--humus);z-index:3}
+.sobre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,6vw,100px);align-items:center}
+.arch{position:relative;border-radius:999px 999px 2px 2px;overflow:hidden;aspect-ratio:4/5.2}
+.arch img{position:absolute;left:0;width:100%;height:118%;top:-9%;object-fit:cover}
+.arch-wrap{position:relative}
+.arch-wrap .ring{position:absolute;inset:-18px -18px auto -18px;aspect-ratio:1;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:50%;pointer-events:none}
+.arch-wrap .seal{position:absolute;right:-22px;bottom:12%;width:94px;height:94px;border-radius:50%;background:var(--humus);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.arch-wrap .seal svg{width:58px;height:58px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sobre .txt{display:grid;gap:26px}
+.pillars{display:grid;gap:0;margin-top:8px}
+.pillars div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.pillars svg{width:36px;height:36px;color:var(--gold)}
+.pillars b{display:block;font:400 18px/1.3 var(--disp);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.pillars span{color:var(--ink-2);font-size:16px}
+@media(max-width:860px){.sobre{grid-template-columns:minmax(0,1fr)}.arch{aspect-ratio:4/4.4;max-width:460px}.arch-wrap{max-width:460px;margin:0 auto;width:100%}.arch-wrap .seal{right:0}}
+
+/* ---------- produtos (scroll lateral) ---------- */
+#produtos{position:relative;background:var(--linho);color:var(--ink-l);color-scheme:light;z-index:3}
+#produtos .pin{height:600vh;position:relative}
+#produtos .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+.track{display:flex;height:100%;will-change:transform}
+.pan{flex:none;height:100%;display:grid;align-items:center;position:relative}
+.pan-intro{width:100vw;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;padding:90px max(6vw,22px) 60px}
+.layers{position:relative;width:min(40vw,460px);aspect-ratio:1;justify-self:center}
+.layers svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pan-intro .txt{display:grid;gap:24px;max-width:520px}
+.pan-intro .lede{color:var(--ink-l2)}
+.swipe{display:flex;align-items:center;gap:14px;font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-l2)}
+.swipe i{width:70px;height:1px;background:var(--ink-l2);position:relative;overflow:hidden}
+.swipe i::after{content:"";position:absolute;inset:0;background:var(--forest-d);animation:slide 2s var(--ease-io) infinite}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.pan-p{width:min(78vw,1000px);grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);padding:90px clamp(26px,4vw,60px) 60px}
+.pan-p .stagebg{position:absolute;inset:80px 0 50px;border-radius:999px 999px 28px 28px;background:color-mix(in srgb,var(--c) 14%,var(--linho-2));border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.pan-p .bottle{position:relative;height:min(58vh,480px);display:grid;place-items:center}
+.pan-p .bottle .sun{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:var(--c);opacity:.85;top:12%}
+.pan-p .bottle .hz{position:absolute;left:0;right:0;top:56%;height:1px;background:var(--ink-l);opacity:.35}
+.pan-p .bottle svg{position:relative;height:100%;width:auto;filter:drop-shadow(0 30px 30px rgba(40,25,10,.35))}
+.pan-p .info{position:relative;display:grid;gap:18px;align-content:center}
+.pan-p .num{font:400 13px/1 var(--sans);letter-spacing:.2em;color:var(--ink-l2)}
+.pan-p h3{font-size:clamp(40px,5vw,76px);letter-spacing:.06em;line-height:1}
+.pan-p .tp{font:500 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--c2)}
+.pan-p p{color:var(--ink-l2);max-width:42ch}
+.pan-p dl{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0}
+.pan-p dt{font-size:12px;color:var(--ink-l2)}.pan-p dd{margin:2px 0 0;font-weight:600;font-size:15px}
+.pan-end{width:min(60vw,700px);padding:90px 6vw 60px;justify-items:start;align-content:center;gap:22px}
+@media(max-width:860px){
+  #produtos .pin{height:auto}
+  #produtos .sticky{position:relative;height:auto;display:block;overflow:visible}
+  .track{flex-direction:column;transform:none!important;height:auto}
+  .pan{height:auto}
+  .pan-intro{width:100%;grid-template-columns:minmax(0,1fr);padding:110px 22px 30px}
+  .layers{width:min(70vw,320px)}
+  .swipe{display:none}
+  .pan-p{width:100%;grid-template-columns:minmax(0,1fr);padding:40px 22px}
+  .pan-p .stagebg{inset:20px 10px}
+  .pan-p .bottle{height:340px}
+  .pan-end{width:100%;padding:30px 22px 110px}
+}
+
+/* ---------- culturas ---------- */
+#culturas{position:relative;background:var(--humus);z-index:3}
+#culturas .pin{height:340vh;position:relative}
+#culturas .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.cbg{position:absolute;inset:0}
+.cbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;will-change:transform}
+.cbg img.on{opacity:1}
+.cbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,8,.88) 0%,rgba(14,11,8,.55) 45%,rgba(14,11,8,.1) 75%),linear-gradient(to top,rgba(14,11,8,.6),transparent 40%)}
+.cui{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4vw;padding:90px max(6vw,22px) 60px}
+.cui .left{display:grid;gap:30px}
+.ctabs{display:grid;gap:4px;list-style:none;margin:0;padding:0}
+.ctabs button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:16px;padding:12px 0;color:rgba(241,235,223,.45);transition:color .3s ease}
+.ctabs button svg{width:52px;height:52px;padding:10px;border-radius:50%;border:1px solid currentColor;transition:border-color .3s ease,background-color .3s ease}
+.ctabs button span{font:400 clamp(28px,3.2vw,46px)/1 var(--disp);letter-spacing:.06em;text-transform:uppercase}
+.ctabs button[aria-selected=true]{color:var(--ink)}
+.ctabs button[aria-selected=true] svg{border-color:var(--gold);color:var(--gold);background:rgba(21,17,13,.5)}
+.ctabs button:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:30px}
+.cpanel{justify-self:end;width:min(440px,100%);display:grid;gap:18px}
+.cpanel .card{background:rgba(21,17,13,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(241,235,223,.14);border-radius:28px 28px 28px 2px;padding:28px 28px 24px}
+.cpanel ol{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.cpanel ol::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:rgba(212,162,76,.45)}
+.cpanel li{position:relative;padding:0 0 18px 30px}
+.cpanel li::before{content:"";position:absolute;left:0;top:6px;width:11px;height:11px;border-radius:50%;border:1px solid var(--gold);background:var(--humus)}
+.cpanel li b{display:block;font:500 11px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.cpanel li span{color:#e6dccb;font-size:16px}
+.cprog{display:flex;gap:6px}.cprog i{height:2px;flex:1;background:rgba(241,235,223,.2);position:relative;overflow:hidden}.cprog i b{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+@media(max-width:860px){.cui{grid-template-columns:minmax(0,1fr);align-content:end;padding:90px 20px 34px;gap:22px}.ctabs{display:flex;gap:8px}.ctabs button{grid-template-columns:1fr;justify-items:center;gap:6px;flex:1}.ctabs button span{font-size:15px}.ctabs button svg{width:46px;height:46px;padding:9px}.cpanel{justify-self:stretch}.cui .left .lede{display:none}.cbg::after{background:linear-gradient(to top,rgba(14,11,8,.95) 15%,rgba(14,11,8,.35) 60%,rgba(14,11,8,.5))}}
+
+/* ---------- ciência ---------- */
+#ciencia{background:var(--humus-2);z-index:3}
+.sci{position:relative;display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:clamp(70px,9vw,140px)}
+.sci .big{position:relative;border-radius:999px 999px 4px 4px;overflow:hidden;aspect-ratio:16/9.5}
+.sci .big img{position:absolute;left:0;width:100%;height:120%;top:-10%;object-fit:cover}
+.sci .big::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(21,17,13,.85),transparent 55%)}
+.sci .circ{position:absolute;right:-1vw;bottom:-8%;width:clamp(170px,26vw,340px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--humus-2)}
+.sci .circ img{width:100%;height:100%;object-fit:cover}
+.sci .circ::after{content:"";position:absolute;left:0;right:0;top:56%;height:1px;background:rgba(241,235,223,.65)}
+.sci .ringo{position:absolute;right:calc(-1vw - 18px);bottom:calc(-8% - 18px);width:calc(clamp(170px,26vw,340px) + 36px);aspect-ratio:1;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent)}
+.sci .over{position:absolute;left:clamp(20px,5vw,70px);bottom:clamp(24px,5vw,70px);max-width:min(520px,60%);display:grid;gap:18px}
+.sci .over .lede{color:#ddd3c2}
+.lab-ico{width:44px;height:44px;color:var(--gold)}
+@media(max-width:760px){.sci .big{aspect-ratio:3/4}.sci .over{max-width:none;right:20px;bottom:auto;top:24%}.sci .circ{width:150px;right:10px;bottom:-60px}.sci .ringo{display:none}}
+.root{position:relative;display:grid;gap:0;padding:20px 0}
+.root svg.line{position:absolute;left:50%;top:0;height:100%;width:120px;transform:translateX(-50%);overflow:visible}
+.root .ln{fill:none;stroke:var(--gold);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.root .ln-bg{fill:none;stroke:var(--line);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.step{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:center;min-height:190px}
+.step .node{grid-column:2;justify-self:center;width:62px;height:62px;border-radius:50%;background:var(--humus-2);border:1px solid var(--gold);display:grid;place-items:center;font:400 22px/1 var(--disp);color:var(--gold);position:relative;z-index:1;transform:scale(.7);opacity:.4;transition:transform .7s var(--ease-out),opacity .6s ease,background-color .5s ease,color .5s ease}
+.step.in .node{transform:none;opacity:1;background:var(--gold);color:var(--humus)}
+.step .body{display:grid;gap:10px;max-width:400px}
+.step:nth-child(odd) .body{grid-column:1;grid-row:1;justify-self:end;text-align:right}
+.step:nth-child(even) .body{grid-column:3;grid-row:1}
+.step .body p{color:var(--ink-2);font-size:16px}
+@media(max-width:760px){.root svg.line{left:31px;transform:none;width:60px}.step{grid-template-columns:62px minmax(0,1fr);gap:20px;min-height:0;padding:18px 0}.step .node{grid-column:1}.step:nth-child(odd) .body,.step:nth-child(even) .body{grid-column:2;grid-row:1;justify-self:start;text-align:left}}
+
+/* ---------- simulador ---------- */
+#simulador{background:var(--linho);color:var(--ink-l);color-scheme:light;z-index:3}
+#simulador .lede,#simulador .small{color:var(--ink-l2)}
+#simulador :focus-visible{outline-color:var(--forest-d)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+.head>div{display:grid;gap:22px}
+@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.panel{background:var(--linho-2);border:1px solid var(--line-l);border-radius:32px 32px 32px 4px;padding:clamp(22px,3vw,38px);display:grid;gap:26px}
+.fld{display:grid;gap:10px}
+.fld>label,.fld>span{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.area{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.area .num{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--ink-l);padding-bottom:4px}
+.area input[type=number]{width:7.5ch;border:0;background:transparent;font:400 40px/1 var(--disp);color:var(--ink-l);font-variant-numeric:tabular-nums;padding:0;-moz-appearance:textfield}
+.area input::-webkit-outer-spin-button,.area input::-webkit-inner-spin-button{-webkit-appearance:none}
+.area input[type=number]:focus{outline:none}.area .num:focus-within{border-color:var(--forest)}
+.area input[type=range]{flex:1 1 200px;accent-color:var(--forest);min-height:44px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line-l);background:#fff;font:500 13px/1 var(--sans);color:var(--ink-l);cursor:pointer}
+.presets button:hover{border-color:var(--forest)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line-l);border-radius:999px;padding:4px;background:#fff}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-size:15px;cursor:pointer;transition:background-color .25s ease,color .25s ease}
+.seg label svg{width:22px;height:22px}
+.seg input:checked+label{background:var(--forest-d);color:var(--ink)}
+.seg input:focus-visible+label{outline:2px solid var(--forest-d);outline-offset:2px}
+.checks{display:grid;gap:8px}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;border:1px solid var(--line-l);border-radius:999px;background:#fff;cursor:pointer;font-size:15px}
+.chk input{width:18px;height:18px;accent-color:var(--forest)}
+.chk i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chk.off{opacity:.45;cursor:not-allowed}
+.chk small{margin-left:auto;color:var(--ink-l2);font-size:12px;text-align:right}
+.result{display:grid;gap:22px}
+.bign{font:400 clamp(64px,9vw,124px)/.95 var(--disp);font-variant-numeric:tabular-nums;color:var(--forest-d)}
+.bigl{font-size:16px;color:var(--ink-l2);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:600 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-l2);text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line-l)}
+td{padding:14px 8px 14px 0;border-bottom:1px solid var(--line-l);vertical-align:middle}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td .pn{display:flex;align-items:center;gap:10px;font-weight:600}td .pn i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+td a{color:inherit;text-decoration-color:var(--line-l);text-underline-offset:3px}
+.empty{padding:22px 0;color:var(--ink-l2)}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line-l)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--ink-l2)}}
+
+/* ---------- contato ---------- */
+#contato{background:var(--humus);z-index:3;overflow:hidden}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
+.globe{position:relative;width:min(100%,560px);aspect-ratio:1;justify-self:center}
+.globe .disc{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.globe .disc img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+.globe .disc::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,transparent 45%,rgba(21,17,13,.55))}
+.globe svg{position:absolute;inset:-6%;width:112%;height:112%;overflow:visible;pointer-events:none}
+.globe .txt{position:absolute;left:12%;right:12%;top:60%;text-align:center}
+.cform{display:grid;gap:22px}
+.cform .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.cform label{display:grid;gap:2px;font:600 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.cform input,.cform select{min-height:48px;padding:0;font:400 18px/1 var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;transition:border-color .2s ease}
+.cform select option{background:var(--humus)}
+.cform input:focus,.cform select:focus{border-color:var(--gold);outline:none}
+.cform .btn{justify-self:start;margin-top:8px}
+.formnote{font-size:13px;color:var(--ink-2);min-height:20px}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}.globe{width:min(86vw,420px)}}
+@media(max-width:480px){.cform .row{grid-template-columns:minmax(0,1fr)}}
+
+footer{position:relative;background:var(--humus);padding:70px 0 40px;border-top:1px solid var(--line)}
+.fgrid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;align-items:flex-end}
+.fgrid svg{width:170px;height:auto}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 24px;list-style:none;margin:0;padding:0}
+.flinks a{text-decoration:none;color:var(--ink-2);font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;display:inline-block;padding:10px 0}
+.fine{margin-top:36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* ---------- subpáginas ---------- */
+#page{display:none}
+body.sub #home{display:none}
+body.sub #page{display:block}
+.sp-hero{position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:110px 0 80px;background:var(--bgc,var(--humus))}
+.sp-back{position:absolute;top:84px;left:max(5vw,20px);z-index:2;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 12px;border-radius:999px;border:1px solid rgba(241,235,223,.35);color:var(--ink);background:rgba(21,17,13,.35);backdrop-filter:blur(8px);font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.sp-back svg{width:18px;height:18px}
+.sp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.sp-hero h1{font-size:clamp(48px,8vw,118px);letter-spacing:.06em;line-height:1}
+.sp-hero .txt{display:grid;gap:22px}
+.sp-hero .lede{color:#e3d9c8}
+.sp-art{position:relative;height:min(70vh,560px);display:grid;place-items:center}
+.sp-art .sun{position:absolute;width:82%;aspect-ratio:1;border-radius:50%;background:var(--c);top:6%}
+.sp-art .hz{position:absolute;left:-10%;right:-10%;top:52%;height:1px;background:rgba(241,235,223,.55)}
+.sp-art .rings{position:absolute;width:82%;top:52%;left:9%;overflow:visible}
+.sp-art svg.b{position:relative;height:100%;width:auto;filter:drop-shadow(0 40px 40px rgba(0,0,0,.45))}
+.sp-photo{position:absolute;inset:0;z-index:0}
+.sp-photo img{width:100%;height:100%;object-fit:cover}
+.sp-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,8,.9) 10%,rgba(14,11,8,.45) 60%,rgba(14,11,8,.2))}
+.sp-hero .wrap{position:relative;z-index:1;width:100%}
+.sp-ico{width:64px;height:64px;color:var(--gold)}
+.sp-sec{position:relative;padding:clamp(80px,10vw,150px) 0}
+.mech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:50px}
+.mech div{display:grid;gap:12px;align-content:start;padding-top:26px;border-top:1px solid var(--line)}
+.mech svg{width:40px;height:40px;color:var(--gold)}
+.mech p{color:var(--ink-2);font-size:16px}
+@media(max-width:860px){.sp-grid{grid-template-columns:minmax(0,1fr)}.sp-art{height:360px;order:-1}.mech{grid-template-columns:minmax(0,1fr)}}
+.tl{display:flex;gap:0;margin-top:50px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.tl>div{flex:1 0 220px;scroll-snap-align:start;position:relative;padding:40px 24px 0 0}
+.tl>div::before{content:"";position:absolute;left:0;right:0;top:12px;height:1px;background:var(--line-l)}
+.tl>div::after{content:"";position:absolute;left:0;top:6px;width:13px;height:13px;border-radius:50%;background:var(--c,var(--forest-d))}
+.tl b{display:block;font:600 11px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-l2);margin-bottom:6px}
+.tl span{font-size:16px}
+.tl a{font-weight:600}
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:46px 0;border-top:1px solid var(--line);text-decoration:none}
+.next span.l{font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2)}
+.next h2{margin-top:10px}
+.next .go{width:64px;height:64px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);transition:transform .3s var(--ease-out),background-color .2s ease}
+.next .go svg{width:22px;height:22px}
+@media (hover:hover){.next:hover .go{transform:translateX(6px);background:color-mix(in srgb,var(--gold) 14%,transparent)}}
+.light{background:var(--linho);color:var(--ink-l);color-scheme:light}
+.light .lede,.light .small{color:var(--ink-l2)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chips a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 8px;border-radius:999px;border:1px solid var(--line-l);text-decoration:none;font-weight:600;font-size:15px;background:#fff}
+.chips a svg{width:30px;height:30px;color:var(--forest-d)}
+.dose{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:40px}
+.dose div{background:#fff;border:1px solid var(--line-l);border-radius:26px 26px 26px 3px;padding:22px}
+.dose b{display:block;font:400 34px/1.1 var(--disp);color:var(--forest-d);margin:8px 0 4px}
+.dose span{font-size:13px;color:var(--ink-l2)}
+
+/* parallax e reduções */
+[data-par]{will-change:transform}
+@media (prefers-reduced-motion:reduce){
+  .intro-sym .ring,.intro-sym .hz,.intro-sym .rp{animation-duration:.01s;animation-delay:0s}
+  .intro-sym .sun{animation:none;transform:none}
+  .intro-word,.intro-tag{animation:up .3s ease forwards}
+  #intro{transition:opacity .4s ease}#intro.out{clip-path:none;opacity:0}
+  .split .w>span{transform:none;transition:none}
+  .fade{transform:none;transition:opacity .4s ease}
+  .hint i,.swipe i::after,.arch-wrap .seal svg{animation:none}
+  [data-par]{transform:none!important}
+}
+</style>
+</head>
+<body class="locked">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sym" viewBox="0 0 100 100">
+      <path d="M50 4a46 46 0 1 1 0 92a46 46 0 1 1 0-92" fill="none" stroke="currentColor" stroke-width="6"/>
+      <path d="M4.4 56H95.6" stroke="currentColor" stroke-width="6"/>
+      <path d="M34 56A16 16 0 0 1 66 56Z" fill="#D4A24C"/>
+      <path d="M38 56A12 12 0 0 0 62 56M28 56A22 22 0 0 0 72 56M18 56A32 32 0 0 0 82 56" fill="none" stroke="#8FA868" stroke-width="4.5"/>
+    </symbol>
+    <symbol id="symthin" viewBox="0 0 100 100">
+      <path d="M50 4a46 46 0 1 1 0 92a46 46 0 1 1 0-92" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M4.4 56H95.6" stroke="currentColor" stroke-width="3"/>
+      <path d="M34 56A16 16 0 0 1 66 56Z" fill="currentColor"/>
+      <path d="M38 56A12 12 0 0 0 62 56M28 56A22 22 0 0 0 72 56M18 56A32 32 0 0 0 82 56" fill="none" stroke="currentColor" stroke-width="3"/>
+    </symbol>
+    <symbol id="word" viewBox="-4 -4 242 44">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+        <path d="M0 0V36M26 0V36M0 18H26"/>
+        <path transform="translate(40 0)" d="M0 0V22A13 13 0 0 0 26 22V0"/>
+        <path transform="translate(80 0)" d="M0 36V0L13 22L26 0V36"/>
+        <path transform="translate(170 0)" d="M0 36V0H14A9 9 0 0 1 14 18H0M12 18L24 36"/>
+        <path transform="translate(208 0)" d="M0 36L13 0L26 36M5.5 24H20.5"/>
+      </g>
+      <use href="#sym" width="100" height="100" transform="translate(119 -1) scale(.38)"/>
+    </symbol>
+    <!-- ícones do universo Humora: traço fino, mesmo peso do símbolo -->
+    <symbol id="i-soja" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38C8 28 14 14 30 9c6-2 9 1 8 5-2 8-12 22-28 24z"/><circle cx="18" cy="29" r="3.2"/><circle cx="24" cy="22.5" r="3.2"/><circle cx="30.5" cy="16" r="3.2"/><path d="M10 38l-3 4"/></g></symbol>
+    <symbol id="i-milho" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6c5 0 8 7 8 17s-3 17-8 17-8-7-8-17 3-17 8-17z"/><path d="M17 16h14M16.2 23h15.6M17 30h14M24 6v34M20 7.5c-.5 10-.5 22 0 31M28 7.5c.5 10 .5 22 0 31"/><path d="M16 26c-6 2-9 8-9 15 5-2 10-5 13-9M32 26c6 2 9 8 9 15-5-2-10-5-13-9"/></g></symbol>
+    <symbol id="i-cafe" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="31" r="7.5"/><circle cx="30" cy="34" r="6.5"/><path d="M15 26c2 2 2 8 0 10M28.5 29.5c2 2 2 7 0 9"/><path d="M22 24c2-6 6-10 13-13M29 16c4-3 9-4 13-3-2 5-6 8-11 8"/></g></symbol>
+    <symbol id="i-lab" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6h10M20.5 6v13L9 38.5A2.5 2.5 0 0 0 11.2 42h25.6a2.5 2.5 0 0 0 2.2-3.5L27.5 19V6"/><path d="M13 32h22"/><circle cx="20" cy="36.5" r="1.4"/><circle cx="27" cy="35" r="1"/><circle cx="24" cy="27" r="1.2"/></g></symbol>
+    <symbol id="i-raiz" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h40"/><path d="M24 4v12M24 8c-3-3-7-3-9-2M24 8c3-3 7-3 9-2"/><path d="M24 16v26M24 22c-4 2-8 6-10 12M24 22c4 2 8 6 10 12M24 30c-3 1-5 4-6 8M24 30c3 1 5 4 6 8"/><circle cx="16.5" cy="28" r="1.8"/><circle cx="31.5" cy="27" r="1.8"/></g></symbol>
+    <symbol id="i-lupa" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="20" cy="20" r="13"/><path d="M30 30l11 11"/><path d="M14 22c2-1 3-4 6-4s4 3 6 2M15 15h0M24 13h0M25 25h0"/></g></symbol>
+    <symbol id="i-campo" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 30h40"/><path d="M33 30a9 9 0 0 0-18 0"/><path d="M6 38c6-2 12-3 18-3s12 1 18 3M10 44c4-1 9-2 14-2s10 1 14 2"/></g></symbol>
+    <symbol id="i-gota" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5C18 14 12 21 12 29a12 12 0 0 0 24 0c0-8-6-15-12-24z"/><path d="M19 31a5 5 0 0 0 5 5"/></g></symbol>
+    <symbol id="i-ar" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 16h24a5 5 0 1 0-5-5M5 24h32a5 5 0 1 1-5 5M5 32h18"/></g></symbol>
+    <symbol id="i-escudo" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M24 5l15 6v11c0 10-7 17-15 21C16 39 9 32 9 22V11z"/><path d="M17 24l5 5 9-10" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-volta" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ======= INTRO ======= -->
+<div id="intro" role="status" aria-label="Carregando Humora">
+  <div class="intro-in">
+    <svg class="intro-sym" viewBox="0 0 100 100" aria-hidden="true">
+      <defs><clipPath id="above"><rect x="0" y="0" width="100" height="56"/></clipPath></defs>
+      <path class="ring" d="M50 4a46 46 0 1 1 0 92a46 46 0 1 1 0-92" fill="none" stroke="#F1EBDF" stroke-width="2.5"/>
+      <g clip-path="url(#above)"><path class="sun" d="M34 56A16 16 0 0 1 66 56Z" fill="#D4A24C"/></g>
+      <path class="hz" d="M4.4 56H95.6" stroke="#F1EBDF" stroke-width="2.5"/>
+      <path class="rp r1" d="M38 56A12 12 0 0 0 62 56" fill="none" stroke="#8FA868" stroke-width="2.5"/>
+      <path class="rp r2" d="M28 56A22 22 0 0 0 72 56" fill="none" stroke="#8FA868" stroke-width="2.5"/>
+      <path class="rp r3" d="M18 56A32 32 0 0 0 82 56" fill="none" stroke="#8FA868" stroke-width="2.5"/>
+    </svg>
+    <svg class="intro-word" viewBox="-4 -4 242 44" style="color:#F1EBDF" aria-label="Humora"><use href="#word"/></svg>
+    <p class="intro-tag tag" style="color:var(--ink-2)">A vida que sustenta a safra</p>
+    <div class="intro-bar"><i id="bar"></i></div>
+  </div>
+</div>
+
+<!-- ======= NAV ======= -->
+<header class="nav" id="nav">
+  <a class="brand" href="#topo" aria-label="Humora, início"><svg viewBox="-4 -4 242 44" style="color:var(--ink)"><use href="#word"/></svg></a>
+  <nav aria-label="Principal">
+    <ul id="menu">
+      <li><a href="#sobre">A Humora</a></li>
+      <li><a href="#produtos">Produtos</a></li>
+      <li><a href="#culturas">Culturas</a></li>
+      <li><a href="#ciencia">Ciência</a></li>
+      <li><a href="#simulador">Simulador</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+  <a class="btn" href="#contato">Falar com um agrônomo</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+    <svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 1H22M0 7H22M0 13H22" stroke="currentColor" stroke-width="1.5"/></svg>
+  </button>
+</header>
+
+<a class="float" id="float" href="#contato"><svg aria-hidden="true"><use href="#sym"/></svg><span>Vamos falar sobre o seu solo</span></a>
+
+<div id="home">
+<main>
+<!-- ======= DESCIDA ======= -->
+<section id="descida" aria-label="Da órbita ao microbioma do solo">
+  <span id="topo"></span>
+  <div class="stage">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="cap cap-hero" data-k="0">
+      <h1 style="margin:0"><svg viewBox="-4 -4 242 44" style="color:#F1EBDF" role="img" aria-label="Humora"><use href="#word"/></svg></h1>
+      <p>A vida que sustenta a safra</p>
+    </div>
+    <div class="cap" data-k="1"><div class="orn"><svg><use href="#symthin"/></svg></div><h2>Toda grande safra começa onde ninguém olha</h2><p>Antes da semente e antes da chuva, existe um sistema vivo que decide quanto o campo vai render.</p></div>
+    <div class="cap r" data-k="2"><div class="orn"><svg><use href="#i-campo"/></svg></div><h2>Abaixo de cada hectare, um ecossistema inteiro</h2><p>Bilhões de microrganismos em cada punhado de terra. É com eles que a Humora trabalha.</p></div>
+    <div class="cap" data-k="3"><div class="orn"><svg><use href="#i-soja"/></svg></div><h2>A planta é só a parte visível</h2><p>O que acontece acima do chão é reflexo direto do que acontece abaixo dele.</p></div>
+    <div class="cap r" data-k="4"><div class="orn"><svg><use href="#i-raiz"/></svg></div><h2>Raízes, fungos e bactérias em troca constante</h2><p>Nutrientes, água e sinais químicos circulam pela rizosfera o tempo todo.</p></div>
+    <div class="cap" data-k="5"><div class="orn"><svg><use href="#i-ar"/></svg></div><h2>Nitrogênio do ar, direto na raiz</h2><p>Bactérias dentro dos nódulos transformam o nitrogênio do ar em alimento para a planta.</p></div>
+    <div class="cap r" data-k="6"><div class="orn"><svg><use href="#i-lupa"/></svg></div><h2>Nós cultivamos essa vida</h2><p>Selecionamos, multiplicamos e entregamos ao campo os microrganismos que fazem o solo produzir mais.</p></div>
+    <div class="hint" id="hint"><span>Role para descer</span><i></i></div>
+    <div class="gauge" aria-hidden="true"><div class="track"><div class="ticks" id="ticks"></div><div class="fill" id="fill"></div><div class="dot" id="dot"><div class="read"><b id="rv">400 km</b><span id="rl">Órbita</span></div></div></div></div>
+  </div>
+</section>
+
+<!-- ======= SOBRE ======= -->
+<section class="band" id="sobre">
+  <svg class="edge" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140V96C220 60 420 40 720 40s520 22 720 56v44z" fill="var(--humus)"/><path class="gl" d="M0 96C220 60 420 40 720 40s520 22 720 56"/></svg>
+  <div class="wrap sobre">
+    <div class="arch-wrap">
+      <div class="ring" aria-hidden="true"></div>
+      <div class="arch"><img data-par="-.12" src="img/tronco.webp" alt="Corte de um tronco antigo sobre o solo da floresta, iluminado pelo sol da manhã" loading="lazy"></div>
+      <div class="seal" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="circ" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text font-family="Manrope,sans-serif" font-size="8.6" letter-spacing="3.2" fill="currentColor"><textPath href="#circ">BIOCIÊNCIA DO SOLO · HUMORA · </textPath></text><use href="#sym" x="34" y="34" width="32" height="32"/></svg></div>
+    </div>
+    <div class="txt">
+      <span class="tag fade">A Humora</span>
+      <h2 class="split">Solo vivo produz mais, e por mais tempo</h2>
+      <p class="lede fade">A Humora nasceu da observação mais antiga da agricultura: a floresta se nutre sozinha. Folhas, raízes, fungos e bactérias mantêm um ciclo que nunca para. Nosso trabalho é levar esse ciclo de volta para a lavoura, com ciência, escala e controle.</p>
+      <div class="pillars">
+        <div class="fade"><svg><use href="#i-raiz"/></svg><p><b>Biologia</b><span>Microrganismos selecionados do próprio solo brasileiro, adaptados ao clima e às culturas daqui.</span></p></div>
+        <div class="fade"><svg><use href="#i-lab"/></svg><p><b>Precisão</b><span>Cada lote é contado, testado e rastreado antes de sair do laboratório.</span></p></div>
+        <div class="fade"><svg><use href="#i-campo"/></svg><p><b>Campo</b><span>Agrônomos acompanham o manejo junto do produtor, do plantio à colheita.</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= PRODUTOS ======= -->
+<section id="produtos">
+  <svg class="edge" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140V70C260 120 520 130 760 100S1200 30 1440 60v80z" fill="var(--linho)"/><path class="gl" d="M0 70C260 120 520 130 760 100S1200 30 1440 60" style="stroke:var(--forest)"/></svg>
+  <div class="pin" id="ppin">
+    <div class="sticky">
+      <div class="track" id="track">
+        <div class="pan pan-intro">
+          <div class="layers" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+              <circle id="L1" cx="50" cy="50" r="46" fill="none" stroke="#1A1510" stroke-width="1.1"/>
+              <path id="L2" d="M34 56A16 16 0 0 1 66 56Z" fill="#D4A24C"/>
+              <path id="L3" d="M4.4 56H95.6" stroke="#1A1510" stroke-width="1.1"/>
+              <path id="L4" d="M38 56A12 12 0 0 0 62 56" fill="none" stroke="#55703A" stroke-width="1.1"/>
+              <path id="L5" d="M28 56A22 22 0 0 0 72 56" fill="none" stroke="#55703A" stroke-width="1.1"/>
+              <path id="L6" d="M18 56A32 32 0 0 0 82 56" fill="none" stroke="#55703A" stroke-width="1.1"/>
+            </svg>
+          </div>
+          <div class="txt">
+            <span class="tag" style="color:var(--forest)">A linha Humora</span>
+            <h2>Cinco produtos, um mesmo princípio</h2>
+            <p class="lede">Cada produto cuida de uma camada do ciclo do solo, como os anéis do nosso símbolo. Juntos, formam um manejo biológico completo.</p>
+            <div class="swipe"><span>Role para ver a linha</span><i></i></div>
+          </div>
+        </div>
+        <div id="pans" style="display:contents"></div>
+        <div class="pan pan-end">
+          <img src="img/produtos.webp" alt="Frascos âmbar Humora Nódula e Estrato e embalagem verde com o símbolo da marca, sobre solo escuro" loading="lazy" style="width:100%;border-radius:999px 999px 24px 24px;aspect-ratio:4/3;object-fit:cover">
+          <h3 style="font-size:clamp(24px,2.4vw,34px)">Quer saber qual combinação serve para a sua área?</h3>
+          <a class="btn forest" href="#simulador">Usar o simulador</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CULTURAS ======= -->
+<section id="culturas">
+  <svg class="edge" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140V40c240 50 480 80 720 80s480-30 720-80v100z" fill="var(--humus)"/><path class="gl" d="M0 40c240 50 480 80 720 80s480-30 720-80"/></svg>
+  <div class="pin" id="cpin">
+    <div class="sticky">
+      <div class="cbg" id="cbg"></div>
+      <div class="cui">
+        <div class="left">
+          <span class="tag">Culturas</span>
+          <h2>Um protocolo para cada cultura</h2>
+          <p class="lede" style="color:#ddd3c2">Soja, milho e café têm ciclos e exigências diferentes. O manejo Humora acompanha cada fase da lavoura.</p>
+          <div class="ctabs" role="tablist" aria-label="Culturas" id="ctabs"></div>
+        </div>
+        <div class="cpanel">
+          <div class="card" id="ccard" aria-live="polite"></div>
+          <div class="cprog" id="cprog"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CIÊNCIA ======= -->
+<section class="band" id="ciencia">
+  <svg class="edge" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140V100C300 100 400 30 720 30s420 70 720 70v40z" fill="var(--humus-2)"/><path class="gl" d="M0 100C300 100 400 30 720 30s420 70 720 70"/></svg>
+  <div class="wrap">
+    <div class="sci">
+      <div class="big"><img data-par="-.1" src="img/lab.webp" alt="Bancada de laboratório com placas de Petri, frascos e microscópio sob luz quente" loading="lazy"></div>
+      <div class="ringo" aria-hidden="true"></div>
+      <div class="circ"><img src="img/d7-micro.webp" alt="Imagem microscópica de bactérias e fungos sobre uma raiz" loading="lazy"></div>
+      <div class="over">
+        <svg class="lab-ico fade"><use href="#i-lab"/></svg>
+        <h2 class="split">Do laboratório ao talhão</h2>
+        <p class="lede fade">Por trás de cada frasco existe um processo de seleção e controle que transforma microrganismos do solo em um insumo confiável.</p>
+      </div>
+    </div>
+    <div class="root" id="root">
+      <svg class="line" viewBox="0 0 120 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ln-bg" d="M60 0C40 120 80 220 60 333S40 560 60 666 80 880 60 1000"/>
+        <path class="ln" id="rootln" d="M60 0C40 120 80 220 60 333S40 560 60 666 80 880 60 1000"/>
+      </svg>
+      <div class="step"><span class="node">1</span><div class="body"><h3>Coleta e isolamento</h3><p>Amostras de solos produtivos de todo o país vão ao laboratório para isolar os microrganismos.</p></div></div>
+      <div class="step"><span class="node">2</span><div class="body"><h3>Seleção de cepas</h3><p>Só seguem as cepas que mostram desempenho real em fixar nutrientes e proteger a raiz.</p></div></div>
+      <div class="step"><span class="node">3</span><div class="body"><h3>Multiplicação</h3><p>As cepas escolhidas crescem em biorreatores, com temperatura e nutrição controladas.</p></div></div>
+      <div class="step"><span class="node">4</span><div class="body"><h3>Controle de qualidade</h3><p>Cada lote passa por contagem de células vivas e teste de pureza antes do envase.</p></div></div>
+      <div class="step"><span class="node">5</span><div class="body"><h3>Formulação</h3><p>O produto recebe protetores que mantêm os microrganismos vivos no transporte e na aplicação.</p></div></div>
+      <div class="step"><span class="node">6</span><div class="body"><h3>Campo</h3><p>A equipe agronômica acompanha a aplicação e os resultados, safra após safra.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= SIMULADOR ======= -->
+<section class="band" id="simulador">
+  <svg class="edge" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140V60c200-30 420-40 640-10s560 70 800 20v70z" fill="var(--linho)"/><path class="gl" d="M0 60c200-30 420-40 640-10s560 70 800 20" style="stroke:var(--forest)"/></svg>
+  <div class="wrap">
+    <div class="head">
+      <div><span class="tag" style="color:var(--forest)">Simulador</span><h2 class="split">Quanto a sua área precisa</h2></div>
+      <p class="lede fade">Informe a área e a cultura para ter uma estimativa do protocolo Humora. A recomendação final é feita pelo agrônomo, a partir da análise do seu solo.</p>
+    </div>
+    <div class="calc">
+      <div class="panel fade">
+        <div class="fld">
+          <label for="ha">Área plantada em hectares</label>
+          <div class="area">
+            <div class="num"><input type="number" id="ha" min="1" step="1" value="500" inputmode="numeric"><span>ha</span></div>
+            <input type="range" id="haR" min="0" max="1000" step="1" aria-label="Ajustar área">
+          </div>
+          <div class="presets" id="presets"></div>
+        </div>
+        <div class="fld">
+          <span id="cultLbl">Cultura</span>
+          <div class="seg" role="radiogroup" aria-labelledby="cultLbl">
+            <input type="radio" name="cu" id="cu-soja" value="soja" checked><label for="cu-soja"><svg><use href="#i-soja"/></svg>Soja</label>
+            <input type="radio" name="cu" id="cu-milho" value="milho"><label for="cu-milho"><svg><use href="#i-milho"/></svg>Milho</label>
+            <input type="radio" name="cu" id="cu-cafe" value="cafe"><label for="cu-cafe"><svg><use href="#i-cafe"/></svg>Café</label>
+          </div>
+        </div>
+        <div class="fld"><span>Produtos no protocolo</span><div class="checks" id="checks"></div></div>
+      </div>
+      <div class="result">
+        <div><div class="bign" id="bigN">0</div><div class="bigl" id="bigL">embalagens</div></div>
+        <table class="stack"><thead><tr><th>Produto</th><th class="n">Dose</th><th class="n">Total</th><th class="n">Embalagens</th></tr></thead><tbody id="tb"></tbody></table>
+        <p class="small">Valores ilustrativos deste site demonstrativo.</p>
+        <p><a class="btn forest" href="#contato" id="toContact">Receber recomendação para minha área</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CONTATO ======= -->
+<section class="band" id="contato">
+  <svg class="edge" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140V110C360 110 380 20 720 20s360 90 720 90v30z" fill="var(--humus)"/><path class="gl" d="M0 110C360 110 380 20 720 20s360 90 720 90"/></svg>
+  <div class="wrap cgrid">
+    <div class="globe">
+      <div class="disc"><img data-par="-.08" src="img/d3-lavoura.webp" alt="Lavoura vista do alto com uma estrada de terra vermelha" loading="lazy"></div>
+      <svg viewBox="-6 -6 112 112" aria-hidden="true">
+        <circle cx="50" cy="50" r="52" fill="none" stroke="#D4A24C" stroke-width=".3" opacity=".8"/>
+        <path d="M-6 56H106" stroke="#F1EBDF" stroke-width=".35" opacity=".8"/>
+        <path d="M38 56A12 12 0 0 0 62 56M28 56A22 22 0 0 0 72 56M18 56A32 32 0 0 0 82 56" fill="none" stroke="#8FA868" stroke-width=".45"/>
+      </svg>
+    </div>
+    <div style="display:grid;gap:30px">
+      <div style="display:grid;gap:20px">
+        <span class="tag">Contato</span>
+        <h2 class="split">Vamos conversar sobre o seu solo</h2>
+        <p class="lede fade">Um agrônomo da Humora fala com você pelo WhatsApp, entende a sua área e monta o protocolo junto com você.</p>
+      </div>
+      <form class="cform fade" id="form" novalidate>
+        <div class="row">
+          <label>Nome<input id="f-nome" autocomplete="name" required></label>
+          <label>Fazenda ou empresa<input id="f-faz" autocomplete="organization"></label>
+        </div>
+        <div class="row">
+          <label>Cidade e estado<input id="f-cid" autocomplete="address-level2"></label>
+          <label>Área em hectares<input id="f-area" inputmode="numeric"></label>
+        </div>
+        <label>Cultura principal<select id="f-cult"><option>Soja</option><option>Milho</option><option>Café</option><option>Outra</option></select></label>
+        <a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Conversar pelo WhatsApp</a>
+        <p class="formnote" id="fnote">A mensagem abre pronta no WhatsApp para você enviar.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<div id="page"></div>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div style="display:grid;gap:14px">
+        <svg viewBox="-4 -4 242 44" style="color:var(--ink)" aria-label="Humora"><use href="#word"/></svg>
+        <p class="small">Biociência do solo. A vida que sustenta a safra.</p>
+      </div>
+      <ul class="flinks">
+        <li><a href="#sobre">A Humora</a></li><li><a href="#produtos">Produtos</a></li><li><a href="#culturas">Culturas</a></li><li><a href="#ciencia">Ciência</a></li><li><a href="#simulador">Simulador</a></li><li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+    <div class="fine small"><span>© 2026 Humora Biociência do Solo</span><span>Site demonstrativo. Marca, produtos e dados são fictícios.</span></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.21/dist/lenis.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const fmt = (v,d=0) => v.toLocaleString('pt-BR',{maximumFractionDigits:d});
+const smooth = t => t<=0?0:t>=1?1:t*t*(3-2*t);
+const ease = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;
+const clamp = (v,a=0,b=1) => Math.min(b,Math.max(a,v));
+
+/* ================= dados ================= */
+const P = {
+  nodula:{n:'Nódula',t:'Inoculante',c:'#2F5A45',c2:'#2F5A45',pack:'bottle',d:'Bactérias Bradyrhizobium selecionadas que formam nódulos na raiz e fixam o nitrogênio do ar para a planta.',ap:'Tratamento de sementes',fase:'No plantio',dose:0.2,u:'L',emb:1,cult:['soja'],
+    mech:[['i-ar','Captura do ar','As bactérias convertem o nitrogênio da atmosfera em uma forma que a planta absorve.'],['i-raiz','Nódulos ativos','Formam pequenas fábricas de nitrogênio presas à raiz, que trabalham durante todo o ciclo.'],['i-escudo','Menos adubo químico','Parte do nitrogênio que viria do adubo passa a vir da própria biologia do solo.']],
+    tl:[['Antes do plantio','Aplicar nas sementes, à sombra'],['Plantio','Semear em até 24 horas'],['V2 a V4','Formação dos primeiros nódulos'],['Florada','Fixação no ritmo máximo']]},
+  seiva:{n:'Seiva',t:'Bioestimulante',c:'#8FA868',c2:'#55703A',pack:'bottle',d:'Extratos de algas e aminoácidos que estimulam o crescimento de raízes nas fases de maior exigência da planta.',ap:'Pulverização foliar',fase:'Desenvolvimento vegetativo',dose:0.5,u:'L',emb:5,cult:['soja','milho','cafe'],
+    mech:[['i-raiz','Mais raiz','Estimula a emissão de raízes novas, que exploram mais volume de solo.'],['i-gota','Tolerância ao estresse','Ajuda a planta a atravessar veranicos e calor sem parar de crescer.'],['i-soja','Planta equilibrada','Favorece florada e enchimento de grãos mais uniformes.']],
+    tl:[['V4','Primeira aplicação foliar'],['V6 a V8','Segunda aplicação, se houver estresse'],['R1','Aplicação na entrada da florada']]},
+  humus:{n:'Húmus',t:'Biofertilizante',c:'#8A5A35',c2:'#7A4E2D',pack:'bottle',d:'Ácidos húmicos com consórcio microbiano que solubiliza o fósforo preso no solo e o torna disponível.',ap:'Sulco de plantio',fase:'No plantio',dose:2,u:'L',emb:20,cult:['soja','milho','cafe'],
+    mech:[['i-lupa','Fósforo liberado','Microrganismos soltam o fósforo que estava preso às partículas do solo.'],['i-campo','Solo mais ativo','Os ácidos húmicos alimentam a vida do solo e melhoram a troca de nutrientes.'],['i-raiz','Arranque forte','A lavoura emerge com raízes mais vigorosas desde os primeiros dias.']],
+    tl:[['Plantio','Aplicar no sulco junto da semente'],['Cobertura','Reforço opcional via fertirrigação']]},
+  estrato:{n:'Estrato',t:'Condicionador de solo',c:'#C0703F',c2:'#A3532D',pack:'pouch',d:'Matéria orgânica estabilizada que melhora a estrutura do solo, a retenção de água e a atividade biológica.',ap:'A lanço',fase:'Antes do plantio',dose:150,u:'kg',emb:25,cult:['milho','cafe'],
+    mech:[['i-campo','Estrutura','Agrega as partículas do solo e cria espaço para ar, água e raízes.'],['i-gota','Água guardada','Aumenta a capacidade do solo de segurar água entre uma chuva e outra.'],['i-raiz','Base para a biologia','Dá abrigo e alimento para os microrganismos dos outros produtos.']],
+    tl:[['Pós-colheita','Aplicar a lanço na área ou na projeção da copa'],['Chuvas','Incorporação natural ao solo']]},
+  genese:{n:'Gênese',t:'Sementes',c:'#D4A24C',c2:'#9C7020',pack:'pouch',d:'Sementes que já saem da fábrica tratadas com o protocolo biológico Humora, prontas para o plantio.',ap:'Plantio direto',fase:'Plantio',dose:null,u:'',emb:null,cult:['soja','milho'],
+    mech:[['i-soja','Pronta para plantar','O tratamento biológico vem de fábrica, sem etapa extra na fazenda.'],['i-escudo','Proteção inicial','Microrganismos protegem a semente nos primeiros dias no solo.'],['i-lab','Lote rastreado','Cada saco tem a origem e a análise do lote registradas.']],
+    tl:[['Plantio','Semear direto, sem tratamento adicional'],['Emergência','Arranque protegido pela biologia']]}
+};
+const C = [
+  {k:'soja',n:'Soja',img:'soja',ico:'i-soja',alt:'Vagens de soja douradas ao nascer do sol',why:'A soja depende de nitrogênio em grande quantidade, e a maior parte dele pode vir do ar, pelas bactérias dos nódulos. Um solo com biologia ativa também libera mais fósforo e segura mais água nos veranicos.',steps:[['Plantio','Nódula nas sementes e Húmus no sulco'],['V4','Seiva para fortalecer as raízes'],['R1','Seiva na entrada da florada']],prod:['nodula','humus','seiva','genese']},
+  {k:'milho',n:'Milho',img:'milho',ico:'i-milho',alt:'Espigas de milho maduras na lavoura ao entardecer',why:'O milho é exigente em fósforo e sensível à falta de água nas fases de definição da espiga. Estrutura de solo e raízes profundas fazem a diferença entre uma boa safra e uma safra comum.',steps:[['Pré-plantio','Estrato a lanço na área'],['Plantio','Húmus no sulco'],['V4 a V6','Seiva na definição das espigas']],prod:['estrato','humus','seiva','genese']},
+  {k:'cafe',n:'Café',img:'cafe',ico:'i-cafe',alt:'Ramos de café com frutos vermelhos e cafezal ao fundo',why:'O cafezal fica muitos anos na mesma área, e o solo cansa. Repor matéria orgânica e vida biológica todo ano mantém a lavoura produtiva e a florada mais uniforme.',steps:[['Pós-colheita','Estrato na projeção da copa'],['Chuvas','Húmus para reativar o solo'],['Pré-florada','Seiva para uniformizar a florada']],prod:['estrato','humus','seiva']}
+];
+const keys = Object.keys(P);
+
+/* frasco e embalagem no estilo dos rótulos Humora */
+function pack(k){
+  const p = P[k];
+  if(p.pack==='pouch') return `<svg viewBox="0 0 220 320" role="img" aria-label="Embalagem Humora ${p.n}">
+    <path d="M30 34Q30 20 44 20H176Q190 20 190 34L198 292Q198 306 184 306H36Q22 306 22 292Z" fill="${k==='genese'?'#2F5A45':'#1E3B2F'}"/>
+    <path d="M30 34Q30 20 44 20H176Q190 20 190 34" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="2"/>
+    <rect x="30" y="28" width="160" height="8" fill="rgba(0,0,0,.18)"/>
+    <path d="M44 60L40 290" stroke="rgba(255,255,255,.08)" stroke-width="10"/>
+    <g transform="translate(70 92)" style="color:#D4A24C"><circle cx="40" cy="40" r="38" fill="none" stroke="#D4A24C" stroke-width="2"/><path d="M2 46H78" stroke="#D4A24C" stroke-width="2"/><path d="M27 46A13 13 0 0 1 53 46Z" fill="#D4A24C"/><path d="M30 46A10 10 0 0 0 50 46M22 46A18 18 0 0 0 58 46M14 46A26 26 0 0 0 66 46" fill="none" stroke="#D4A24C" stroke-width="1.8"/></g>
+    <text x="110" y="222" text-anchor="middle" font-family="Marcellus,serif" font-size="24" letter-spacing="3" fill="#F1EBDF">${p.n.toUpperCase()}</text>
+    <rect x="80" y="236" width="60" height="3" fill="${p.c}"/>
+    <text x="110" y="262" text-anchor="middle" font-family="Manrope,sans-serif" font-size="9" letter-spacing="2.4" fill="#cfc4b1">${p.t.toUpperCase()}</text>
+  </svg>`;
+  return `<svg viewBox="0 0 200 340" role="img" aria-label="Frasco Humora ${p.n}">
+    <defs><linearGradient id="am-${k}" x1="0" x2="1"><stop offset="0" stop-color="#3a1f0c"/><stop offset=".35" stop-color="#7a4318"/><stop offset=".6" stop-color="#5a2e10"/><stop offset="1" stop-color="#2a1608"/></linearGradient></defs>
+    <rect x="66" y="10" width="68" height="40" rx="5" fill="#241a12"/>
+    <rect x="66" y="14" width="68" height="3" fill="rgba(255,255,255,.08)"/>
+    <path d="M74 50H126V66Q172 76 172 116V312Q172 330 154 330H46Q28 330 28 312V116Q28 76 74 66Z" fill="url(#am-${k})"/>
+    <path d="M46 110V310" stroke="rgba(255,220,170,.18)" stroke-width="8" stroke-linecap="round"/>
+    <rect x="36" y="140" width="128" height="140" rx="3" fill="#EFE6D4"/>
+    <g transform="translate(54 158) scale(.38)" style="color:#1A1510"><use href="#word" width="242" height="44"/></g>
+    <rect x="36" y="186" width="128" height="4" fill="${p.c}"/>
+    <text x="100" y="228" text-anchor="middle" font-family="Marcellus,serif" font-size="25" letter-spacing="2" fill="#1A1510">${p.n}</text>
+    <text x="100" y="250" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8" letter-spacing="2.2" fill="#5C5244">${p.t.toUpperCase()}</text>
+    <circle cx="100" cy="300" r="13" fill="none" stroke="#D4A24C" stroke-width="1.5"/><path d="M87 302H113M95 302A5 5 0 0 1 105 302Z" stroke="#D4A24C" stroke-width="1.5" fill="#D4A24C"/>
+  </svg>`;
+}
+
+/* ================= home: produtos ================= */
+$('pans').outerHTML = keys.map((k,i)=>{const p=P[k];return `
+  <article class="pan pan-p" style="--c:${p.c};--c2:${p.c2}">
+    <div class="stagebg"></div>
+    <div class="bottle"><span class="sun"></span><span class="hz"></span>${pack(k)}</div>
+    <div class="info">
+      <span class="num">${String(i+1).padStart(2,'0')} de 05</span>
+      <span class="tp">${p.t}</span>
+      <h3>${p.n}</h3>
+      <p>${p.d}</p>
+      <dl><div><dt>Aplicação</dt><dd>${p.ap}</dd></div><div><dt>Momento</dt><dd>${p.fase}</dd></div></dl>
+      <p><a class="btn ghost" href="#${k}" data-route>Ver produto <svg width="18" height="18"><use href="#i-seta"/></svg></a></p>
+    </div>
+  </article>`}).join('');
+
+/* ================= home: culturas ================= */
+$('cbg').innerHTML = C.map((c,i)=>`<img src="img/${c.img}.webp" alt="${c.alt}" class="${i?'':'on'}" ${i?'loading="lazy"':''}>`).join('');
+$('ctabs').innerHTML = C.map((c,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}"><svg><use href="#${c.ico}"/></svg><span>${c.n}</span></button>`).join('');
+$('cprog').innerHTML = C.map(()=>'<i><b></b></i>').join('');
+let cIdx = -1;
+function setCult(i){
+  if(i===cIdx) return; cIdx = i;
+  const c = C[i];
+  $('cbg').querySelectorAll('img').forEach((im,j)=>im.classList.toggle('on',j===i));
+  $('ctabs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',String(j===i)));
+  $('ccard').innerHTML = `<span class="tag">Protocolo ${c.n.toLowerCase()}</span><ol>${c.steps.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol><a class="btn ghost" style="margin-top:4px" href="#${c.k}" data-route>Ver protocolo completo</a>`;
+}
+setCult(0);
+$('ctabs').addEventListener('click',e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  const i = +b.dataset.i, sec = $('cpin');
+  const top = sec.getBoundingClientRect().top + scrollY;
+  const span = sec.offsetHeight - innerHeight;
+  goTo(top + span*((i+.5)/C.length));
+});
+
+/* ================= simulador ================= */
+const ha = $('ha'), haR = $('haR');
+const toR = v => Math.round(clamp(Math.log10(Math.max(10,v))-1,0,4)/4*1000);
+const fromR = r => { const v = Math.pow(10, 1 + 4*r/1000); return v<100?Math.round(v):v<1000?Math.round(v/10)*10:v<10000?Math.round(v/50)*50:Math.round(v/500)*500; };
+haR.value = toR(500);
+$('presets').innerHTML = [100,500,2000,10000,50000].map(v=>`<button type="button" data-v="${v}">${fmt(v)} ha</button>`).join('');
+const calcKeys = ['nodula','seiva','humus','estrato'];
+const sel = new Set(calcKeys);
+const cultNow = () => document.querySelector('input[name=cu]:checked').value;
+function renderChecks(){
+  const cu = cultNow();
+  $('checks').innerHTML = calcKeys.map(k=>{const p=P[k],ok=p.cult.includes(cu);
+    return `<label class="chk ${ok?'':'off'}" style="--c:${p.c}"><input type="checkbox" data-k="${k}" ${ok&&sel.has(k)?'checked':''} ${ok?'':'disabled'}><i></i>${p.n}<small>${ok?p.t:'Não indicado'}</small></label>`}).join('');
+}
+function calc(){
+  const cu = cultNow(), area = clamp(Number(ha.value)||0, 0, 10000000);
+  let total = 0;
+  const rows = calcKeys.filter(k=>sel.has(k)&&P[k].cult.includes(cu)).map(k=>{const p=P[k],vol=p.dose*area,n=Math.ceil(vol/p.emb);total+=n;
+    return `<tr><td data-l="Produto"><span class="pn" style="--c:${p.c}"><i></i><a href="#${k}" data-route>${p.n}</a></span></td><td class="n" data-l="Dose">${fmt(p.dose,1)} ${p.u}/ha</td><td class="n" data-l="Total">${fmt(vol)} ${p.u}</td><td class="n" data-l="Embalagens">${fmt(n)} × ${fmt(p.emb)} ${p.u}</td></tr>`});
+  $('tb').innerHTML = rows.length ? rows.join('') : '<tr><td colspan="4" class="empty">Escolha ao menos um produto para ver a estimativa.</td></tr>';
+  $('bigN').textContent = fmt(total);
+  $('bigL').textContent = `${total===1?'embalagem':'embalagens'} para ${fmt(area)} ha de ${{soja:'soja',milho:'milho',cafe:'café'}[cu]}`;
+}
+ha.addEventListener('input',()=>{ haR.value = toR(Number(ha.value)||10); calc(); });
+haR.addEventListener('input',()=>{ ha.value = fromR(+haR.value); calc(); });
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; ha.value=b.dataset.v; haR.value=toR(+b.dataset.v); calc();});
+document.querySelectorAll('input[name=cu]').forEach(r=>r.addEventListener('change',()=>{renderChecks();calc();}));
+$('checks').addEventListener('change',e=>{const k=e.target.dataset.k; if(!k) return; e.target.checked?sel.add(k):sel.delete(k); calc();});
+renderChecks(); calc();
+function presetSim(cu){ const r = document.getElementById('cu-'+cu); if(r){ r.checked = true; renderChecks(); calc(); } }
+$('toContact').addEventListener('click',()=>{ $('f-area').value = ha.value; $('f-cult').value = {soja:'Soja',milho:'Milho',cafe:'Café'}[cultNow()]; updateWa(); });
+
+/* ================= contato ================= */
+const wa = $('wa'), fnote = $('fnote');
+function updateWa(){
+  const g = id => $(id).value.trim();
+  const parts = [`Olá, Humora! Sou ${g('f-nome')||'produtor'}${g('f-faz')?', da '+g('f-faz'):''}.`];
+  if(g('f-cid')) parts.push(`Estou em ${g('f-cid')}.`);
+  parts.push(`Cultivo ${g('f-cult').toLowerCase()}${g('f-area')?' em '+g('f-area')+' ha':''} e quero uma recomendação de manejo biológico.`);
+  wa.href = 'https://wa.me/?text=' + encodeURIComponent(parts.join(' '));
+}
+$('form').addEventListener('input', updateWa);
+$('form').addEventListener('submit', e=>e.preventDefault());
+wa.addEventListener('click', e=>{
+  if(!$('f-nome').value.trim()){ e.preventDefault(); fnote.textContent='Escreva seu nome para abrir a conversa.'; $('f-nome').focus(); }
+  else fnote.textContent='Abrindo o WhatsApp com a mensagem pronta.';
+});
+updateWa();
+
+/* ================= texto que entra ================= */
+function splitWords(root=document){
+  root.querySelectorAll('.split:not([data-s])').forEach(el=>{
+    el.dataset.s = 1;
+    el.innerHTML = el.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');
+  });
+}
+const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }),{rootMargin:'0px 0px -10% 0px'});
+function observe(root=document){ splitWords(root); root.querySelectorAll('.split,.fade,.step').forEach(el=>{ if(!el.classList.contains('in')) io.observe(el); }); }
+observe();
+
+/* ================= descida ================= */
+const FR = [
+  {f:'d1-orbita', x:.56,y:.48, v:'400 km', l:'Órbita'},
+  {f:'d2-nuvens', x:.5, y:.55, v:'3.000 m', l:'Acima das nuvens'},
+  {f:'d3-lavoura',x:.48,y:.62, v:'120 m',  l:'Sobre a lavoura'},
+  {f:'d4-folhas', x:.5, y:.78, v:'1,2 m',  l:'Folhas da soja'},
+  {f:'d5-raizes', x:.5, y:.72, v:'−30 cm', l:'Perfil do solo'},
+  {f:'d6-nodulos',x:.55,y:.5,  v:'−40 cm', l:'Rizosfera'},
+  {f:'d7-micro',  x:.5, y:.5,  v:'2 µm',   l:'Microbioma'}
+];
+const N = FR.length;
+const cv = $('cv'), ctx = cv.getContext('2d'), sec = $('descida');
+const caps = [...document.querySelectorAll('.cap')];
+$('ticks').innerHTML = FR.map((_,i)=>`<i style="top:${i/(N-1)*100}%"></i>`).join('');
+const imgs = FR.map(()=>new Image());
+let W=0,H=0,dpr=1,lastIdx=-1;
+
+function size(){
+  dpr = Math.min(window.devicePixelRatio||1, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.imageSmoothingQuality = 'high';
+  frame();
+}
+function place(img,s,fx,fy){
+  const mob = W < 600 ? 1.25 : 1;
+  const r1 = Math.max(W/img.naturalWidth, H/img.naturalHeight)*mob;
+  const w1 = img.naturalWidth*r1, h1 = img.naturalHeight*r1;
+  const px = (W-w1)/2 + fx*w1, py = (H-h1)/2 + fy*h1;
+  return [px - fx*w1*s, py - fy*h1*s, w1*s, h1*s, px, py];
+}
+function drawDescent(){
+  const r = sec.getBoundingClientRect();
+  if(r.bottom < -50 || r.top > innerHeight) return;
+  const p = clamp(-r.top/(sec.offsetHeight-innerHeight));
+  const s = p*(N-1), i = Math.min(N-1, Math.floor(s)), t = s - i;
+  ctx.globalAlpha = 1; ctx.fillStyle = '#0b0907'; ctx.fillRect(0,0,W,H);
+  const cur = FR[i], img = imgs[i];
+  const Z = reduce ? .12 : .65;
+  if(img.naturalWidth){ const g = place(img, 1+Z*ease(t), cur.x, cur.y); ctx.drawImage(img,g[0],g[1],g[2],g[3]); }
+  // íris: o próximo quadro abre num círculo, como o anel do símbolo
+  const a = i < N-1 ? smooth((t-.48)/.52) : 0;
+  if(a>0 && imgs[i+1].naturalWidth){
+    const nx = FR[i+1], g = place(imgs[i+1], 1, nx.x, nx.y);
+    const cx = W/2, cy = H*.5, R = Math.hypot(W,H)*.62*ease(a);
+    if(reduce){ ctx.globalAlpha = a; ctx.drawImage(imgs[i+1],g[0],g[1],g[2],g[3]); }
+    else {
+      ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,Math.max(R,.1),0,Math.PI*2); ctx.clip();
+      ctx.globalAlpha = .35 + .65*a; ctx.drawImage(imgs[i+1],g[0],g[1],g[2],g[3]); ctx.restore();
+      ctx.globalAlpha = (1-a)*.9; ctx.strokeStyle = '#D4A24C'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx,cy,R,0,Math.PI*2); ctx.stroke();
+      ctx.globalAlpha = (1-a)*.5; ctx.beginPath(); ctx.arc(cx,cy,R+14,0,Math.PI*2); ctx.lineWidth = .8; ctx.stroke();
+    }
+  }
+  ctx.globalAlpha = 1;
+  caps.forEach(c=>{
+    const k = +c.dataset.k, d = s - k;
+    let o;
+    if(k===0) o = 1 - smooth((s-.06)/.3);
+    else o = d < 0 ? smooth((d+.32)/.24) : 1 - smooth((d-.28)/.2);
+    if(k===N-1 && d>=0) o = 1;
+    c.style.opacity = o.toFixed(3);
+    c.style.visibility = o < .01 ? 'hidden' : 'visible';
+    if(reduce) return;
+    if(k===0) c.style.transform = `translateY(calc(-50% - ${(s*70).toFixed(1)}px))`;
+    else c.style.transform = `translateY(${((1-o)*(d<0?26:-26)).toFixed(1)}px)`;
+  });
+  $('hint').style.opacity = Math.max(0, 1 - s*4).toFixed(3);
+  $('fill').style.transform = `scaleY(${p})`;
+  $('dot').style.top = (p*100)+'%';
+  const near = Math.round(s);
+  if(near !== lastIdx){ lastIdx = near; $('rv').textContent = FR[near].v; $('rl').textContent = FR[near].l; }
+}
+
+/* ================= produtos: scroll lateral + logo em camadas ================= */
+const ppin = $('ppin'), track = $('track');
+const L = ['L1','L2','L3','L4','L5','L6'].map($);
+function drawProducts(){
+  const r = ppin.getBoundingClientRect();
+  if(r.bottom < 0 || r.top > innerHeight) return;
+  const wide = innerWidth > 860;
+  const enter = clamp(1 - r.top/innerHeight);             // 0 a 1 enquanto a seção sobe
+  const p = clamp(-r.top/(ppin.offsetHeight-innerHeight)); // 0 a 1 durante o pin
+  // logo surgindo entre camadas
+  const k = reduce ? 1 : ease(clamp(wide ? enter*.75 + p*2.2 : enter*1.1));
+  const off = (1-k);
+  L[0].style.transform = `scale(${1+off*.5})`; L[0].style.transformOrigin='50% 50%'; L[0].style.opacity = k;
+  L[1].style.transform = `translateY(${off*38}px)`; L[1].style.opacity = clamp(k*1.4-.2);
+  L[2].style.transform = `scaleX(${k})`; L[2].style.transformOrigin='50% 50%';
+  L[3].style.transform = `translateY(${off*16}px)`; L[3].style.opacity = clamp(k*1.6-.6);
+  L[4].style.transform = `translateY(${off*30}px)`; L[4].style.opacity = clamp(k*1.6-.45);
+  L[5].style.transform = `translateY(${off*44}px)`; L[5].style.opacity = clamp(k*1.6-.3);
+  if(!wide){ track.style.transform = ''; return; }
+  const max = track.scrollWidth - innerWidth;
+  track.style.transform = `translate3d(${-max*ease(p)}px,0,0)`;
+}
+
+/* ================= culturas por scroll ================= */
+const cpin = $('cpin'), cimgs = () => $('cbg').querySelectorAll('img'), cbars = $('cprog').querySelectorAll('b');
+function drawCult(){
+  const r = cpin.getBoundingClientRect();
+  if(r.bottom < 0 || r.top > innerHeight) return;
+  const p = clamp(-r.top/(cpin.offsetHeight-innerHeight));
+  const f = p*C.length, i = Math.min(C.length-1, Math.floor(f));
+  setCult(i);
+  cbars.forEach((b,j)=>b.style.transform = `scaleX(${clamp(f-j)})`);
+  if(!reduce) cimgs().forEach(im=>im.style.transform = `scale(${1.04 + .1*(f - Math.floor(f))})`);
+}
+
+/* ================= raiz da ciência ================= */
+const root = $('root'), rootln = $('rootln');
+let rootLen = 0;
+function drawRoot(){
+  const r = root.getBoundingClientRect();
+  if(r.bottom < 0 || r.top > innerHeight) return;
+  if(!rootLen){ rootLen = rootln.getTotalLength(); rootln.style.strokeDasharray = rootLen; }
+  const p = clamp((innerHeight*.6 - r.top)/r.height);
+  rootln.style.strokeDashoffset = rootLen*(1-p);
+}
+
+/* ================= parallax ================= */
+function drawPar(root=document){
+  if(reduce) return;
+  root.querySelectorAll('[data-par]').forEach(el=>{
+    const r = el.parentElement.getBoundingClientRect();
+    if(r.bottom < 0 || r.top > innerHeight) return;
+    const c = (r.top + r.height/2 - innerHeight/2);
+    el.style.transform = `translate3d(0,${(c*+el.dataset.par).toFixed(1)}px,0)`;
+  });
+}
+
+/* ================= nav, botão flutuante ================= */
+const nav = $('nav'), menu = $('menu'), menuBtn = $('menuBtn'), flt = $('float');
+menuBtn.addEventListener('click',()=>{ const o=menu.classList.toggle('open'); menuBtn.setAttribute('aria-expanded',String(o)); });
+function drawChrome(){
+  const sub = document.body.classList.contains('sub');
+  const pastHero = sub || scrollY > innerHeight*.6;
+  nav.classList.toggle('solid', sub || scrollY > sec.offsetHeight - innerHeight);
+  const ct = $('contato').getBoundingClientRect();
+  const nearContact = !sub && ct.top < innerHeight*.9;
+  flt.classList.toggle('on', pastHero && !nearContact);
+}
+
+/* ================= loop ================= */
+let ticking = false;
+function frame(){
+  ticking = false;
+  if(!document.body.classList.contains('sub')){ drawDescent(); drawProducts(); drawCult(); drawRoot(); }
+  drawPar(); drawChrome();
+}
+function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
+addEventListener('scroll', onScroll, {passive:true});
+addEventListener('resize', ()=>{ rootLen = 0; size(); });
+
+/* ================= subpáginas ================= */
+const page = $('page');
+let homeY = 0;
+const back = `<button class="sp-back" data-back><svg><use href="#i-volta"/></svg>Voltar</button>`;
+function productPage(k){
+  const p = P[k], i = keys.indexOf(k), nk = keys[(i+1)%keys.length], np = P[nk];
+  const cults = C.filter(c=>p.cult.includes(c.k));
+  return `
+  <section class="sp-hero" style="--bgc:${k==='genese'||k==='seiva'?'#1E3B2F':'#15110D'};--c:${p.c}">
+    ${back}
+    <div class="wrap sp-grid">
+      <div class="txt">
+        <span class="tag">${p.t}</span>
+        <h1 class="split">${p.n}</h1>
+        <p class="lede fade">${p.d}</p>
+        <p class="fade" style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#contato">Falar com um agrônomo</a>${p.dose?`<a class="btn ghost" href="#simulador" data-sim="${p.cult[0]}">Simular para minha área</a>`:''}</p>
+      </div>
+      <div class="sp-art">
+        <span class="sun" data-par=".06"></span><span class="hz"></span>
+        <svg class="rings" viewBox="0 0 100 40" aria-hidden="true"><path d="M38 0A12 12 0 0 0 62 0M28 0A22 22 0 0 0 72 0M18 0A32 32 0 0 0 82 0" fill="none" stroke="rgba(241,235,223,.4)" stroke-width=".5"/></svg>
+        <div style="position:relative;height:88%;display:grid;place-items:center" data-par="-.05">${pack(k).replace('<svg ','<svg class="b" ')}</div>
+      </div>
+    </div>
+  </section>
+  <section class="sp-sec" style="background:var(--humus)">
+    <svg class="edge" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140V96C220 60 420 40 720 40s520 22 720 56v44z" fill="var(--humus)"/><path class="gl" d="M0 96C220 60 420 40 720 40s520 22 720 56"/></svg>
+    <div class="wrap">
+      <span class="tag">Como age</span>
+      <h2 class="split" style="margin-top:16px;max-width:18ch">O que ${p.n} faz no seu solo</h2>
+      <div class="mech">${p.mech.map(m=>`<div class="fade"><svg><use href="#${m[0]}"/></svg><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join('')}</div>
+    </div>
+  </section>
+  <section class="sp-sec light" style="--c:${p.c}">
+    <svg class="edge" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140V60c200-30 420-40 640-10s560 70 800 20v70z" fill="var(--linho)"/></svg>
+    <div class="wrap">
+      <span class="tag" style="color:var(--forest)">Como aplicar</span>
+      <h2 class="split" style="margin-top:16px">${p.ap}</h2>
+      <div class="tl">${p.tl.map(s=>`<div class="fade"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+      ${p.dose?`<div class="dose">${cults.map(c=>`<div class="fade"><span>${c.n}</span><b>${fmt(p.dose,1)} ${p.u}/ha</b><span>Embalagem de ${fmt(p.emb)} ${p.u}</span></div>`).join('')}</div>`:''}
+      <p style="margin-top:34px;font-weight:600">Indicado para</p>
+      <div class="chips">${cults.map(c=>`<a href="#${c.k}" data-route><svg><use href="#${c.ico}"/></svg>${c.n}</a>`).join('')}</div>
+      <p class="small" style="margin-top:26px">Doses de referência deste site demonstrativo. A dose final depende da análise de solo.</p>
+    </div>
+  </section>
+  <section class="sp-sec" style="background:var(--humus)">
+    <svg class="edge" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140V110C360 110 380 20 720 20s360 90 720 90v30z" fill="var(--humus)"/><path class="gl" d="M0 110C360 110 380 20 720 20s360 90 720 90"/></svg>
+    <div class="wrap"><a class="next" href="#${nk}" data-route style="--c:${np.c}"><div><span class="l">Próximo produto</span><h2>${np.n}</h2></div><span class="go"><svg><use href="#i-seta"/></svg></span></a></div>
+  </section>`;
+}
+function cultPage(k){
+  const c = C.find(x=>x.k===k), i = C.indexOf(c), nc = C[(i+1)%C.length];
+  return `
+  <section class="sp-hero">
+    <div class="sp-photo"><img data-par=".08" src="img/${c.img}.webp" alt="${c.alt}"></div>
+    ${back}
+    <div class="wrap"><div class="txt" style="max-width:640px">
+      <svg class="sp-ico fade"><use href="#${c.ico}"/></svg>
+      <span class="tag">Protocolo Humora</span>
+      <h1 class="split">${c.n}</h1>
+      <p class="lede fade">${c.why}</p>
+      <p class="fade" style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#simulador" data-sim="${c.k}">Simular para ${c.n.toLowerCase()}</a><a class="btn ghost" href="#contato">Falar com um agrônomo</a></p>
+    </div></div>
+  </section>
+  <section class="sp-sec light">
+    <svg class="edge" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140V70C260 120 520 130 760 100S1200 30 1440 60v80z" fill="var(--linho)"/></svg>
+    <div class="wrap">
+      <span class="tag" style="color:var(--forest)">Fase a fase</span>
+      <h2 class="split" style="margin-top:16px">O manejo ao longo da safra</h2>
+      <div class="tl">${c.steps.map(s=>`<div class="fade"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+      <p style="margin-top:40px;font-weight:600">Produtos deste protocolo</p>
+      <div class="chips">${c.prod.map(k=>`<a href="#${k}" data-route><svg><use href="#symthin"/></svg>${P[k].n}<span class="small" style="font-weight:400">${P[k].t}</span></a>`).join('')}</div>
+    </div>
+  </section>
+  <section class="sp-sec" style="background:var(--humus)">
+    <svg class="edge" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140V110C360 110 380 20 720 20s360 90 720 90v30z" fill="var(--humus)"/><path class="gl" d="M0 110C360 110 380 20 720 20s360 90 720 90"/></svg>
+    <div class="wrap"><a class="next" href="#${nc.k}" data-route><div><span class="l">Próxima cultura</span><h2>${nc.n}</h2></div><span class="go"><svg><use href="#i-seta"/></svg></span></a></div>
+  </section>`;
+}
+const ROUTES = new Set([...keys, ...C.map(c=>c.k)]);
+function route(){
+  const h = location.hash.slice(1);
+  if(ROUTES.has(h)){
+    if(!document.body.classList.contains('sub')) homeY = scrollY;
+    page.innerHTML = P[h] ? productPage(h) : cultPage(h);
+    document.body.classList.add('sub');
+    jump(0);
+    observe(page);
+    document.title = (P[h]?P[h].n:C.find(c=>c.k===h).n) + ' — Humora';
+  } else if(document.body.classList.contains('sub')){
+    document.body.classList.remove('sub');
+    page.innerHTML = '';
+    document.title = 'Humora — Biociência do Solo';
+    requestAnimationFrame(()=>{ size(); jump(homeY); });
+  }
+  onScroll();
+}
+addEventListener('hashchange', route);
+let cameFromHome = false;
+document.addEventListener('click', e=>{
+  if(e.target.closest('[data-back]')){
+    e.preventDefault();
+    if(cameFromHome) history.back(); else { history.pushState(null,'',location.pathname+location.search); route(); }
+    return;
+  }
+  const a = e.target.closest('a[href^="#"]'); if(!a) return;
+  const id = a.getAttribute('href').slice(1);
+  menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false');
+  if(ROUTES.has(id)){ cameFromHome = true; return; } // deixa o hash mudar: abre a subpágina
+  e.preventDefault();
+  if(a.dataset.sim) presetSim(a.dataset.sim);
+  const go = () => { const el = $(id); if(!el) return; goTo(id==='topo'?0:el.getBoundingClientRect().top + scrollY - 70); };
+  if(document.body.classList.contains('sub')){
+    cameFromHome = false;
+    history.pushState(null,'',location.pathname+location.search);
+    route(); requestAnimationFrame(()=>requestAnimationFrame(go));
+  } else go();
+});
+
+/* ================= pré-carregamento + intro ================= */
+let loaded = 0;
+const minIntro = reduce ? 400 : 3200, t0 = performance.now();
+Promise.all(FR.map((fr,i)=>new Promise(res=>{
+  imgs[i].onload = imgs[i].onerror = ()=>{ loaded++; $('bar').style.transform = `scaleX(${loaded/N})`; if(i===0) size(); res(); };
+  imgs[i].src = `img/${fr.f}.webp`;
+}))).then(()=>{
+  setTimeout(()=>{
+    size();
+    const intro = $('intro');
+    intro.classList.add('out');
+    document.body.classList.remove('locked');
+    setTimeout(()=>intro.remove(), 1300);
+    if(location.hash) route();
+  }, Math.max(0, minIntro - (performance.now()-t0)));
+});
+
+/* ================= rolagem suave ================= */
+let lenis = null;
+if(window.Lenis && !reduce){
+  const safari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+  lenis = new Lenis({lerp: safari ? .1 : .085, smoothWheel:true, syncTouch:false});
+  lenis.on('scroll', onScroll);
+  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+}
+function goTo(y){ if(lenis) lenis.scrollTo(y,{duration:1.6}); else scrollTo({top:y,behavior:reduce?'auto':'smooth'}); }
+function jump(y){ if(lenis) lenis.scrollTo(y,{immediate:true,force:true}); scrollTo(0,y); }
+size();
+}
+</script>
+</body>
+</html>
